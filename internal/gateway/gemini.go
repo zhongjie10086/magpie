@@ -43,9 +43,11 @@ type gPart struct {
 		Output  string `json:"output,omitempty"`
 	} `json:"codeExecutionResult,omitempty"`
 	FunctionCall *struct {
-		ID   string          `json:"id,omitempty"`
-		Name string          `json:"name"`
-		Args json.RawMessage `json:"args,omitempty"`
+		ID           string          `json:"id,omitempty"`
+		Name         string          `json:"name"`
+		Args         json.RawMessage `json:"args,omitempty"`
+		PartialArgs  json.RawMessage `json:"partialArgs,omitempty"`
+		WillContinue bool            `json:"willContinue,omitempty"`
 	} `json:"functionCall,omitempty"`
 	FunctionResponse *struct {
 		ID       string          `json:"id,omitempty"`

@@ -13060,6 +13060,12 @@ func requiredAllowlist(proto provider.Protocol, body []byte) bool {
 // buildFor is build for p: Vertex AI's Gemini request has the model in its
 // path, and its own thinking and signatures (buildVertex).
 func buildFor(p provider.Provider, proto provider.Protocol, r *Request, model string) ([]byte, error) {
+	if r.streamFunctionCallArguments && proto == provider.Gemini && p.AsksWhole() {
+		// askedWhole changes streamGenerateContent to generateContent.
+		c := *r
+		c.streamFunctionCallArguments = false
+		r = &c
+	}
 	if proto == provider.Gemini && p.IsVertex() {
 		return buildVertex(r, model)
 	}
